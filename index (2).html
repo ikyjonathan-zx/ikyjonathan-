@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rifky Jonathan Tambuwun — AI Galaxy Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #030714;
+      --bg-card: rgba(7, 15, 36, 0.84);
+      --bg-card-hover: rgba(11, 24, 56, 0.92);
+      --blue-primary: #38bdf8;
+      --blue-electric: #0ea5e9;
+      --blue-indigo: #6366f1;
+      --blue-glow: rgba(56, 189, 248, 0.45);
+      --border-glass: rgba(56, 189, 248, 0.28);
+      --text-main: #f8fafc;
+      --text-body: #e2e8f0;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.75;
+    }
+
+    /* Fullscreen Galaxy Canvas */
+    #galaxy-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Ambient Nebula Glow Overlays */
+    .nebula-overlay {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(14, 165, 233, 0.16), transparent 45%),
+        radial-gradient(circle at 82% 75%, rgba(99, 102, 241, 0.18), transparent 48%),
+        radial-gradient(circle at 50% 50%, rgba(3, 7, 20, 0.35), rgba(3, 7, 20, 0.82));
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Top AI Navigation Bar */
+    header.ai-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(3, 8, 22, 0.85);
+      border-bottom: 1px solid var(--border-glass);
+      padding: 0.9rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      color: #fff;
+    }
+
+    .ai-pulse-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--blue-primary);
+      box-shadow: 0 0 12px var(--blue-primary), 0 0 24px var(--blue-electric);
+      animation: pulseGlow 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .page-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: rgba(15, 29, 64, 0.7);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--text-body);
+      padding: 0.55rem 1.05rem;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.28s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .tab-btn span.num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      color: var(--blue-primary);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--blue-primary);
+      background: rgba(14, 165, 233, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.35), rgba(99, 102, 241, 0.35));
+      border-color: var(--blue-primary);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    }
+
+    .mode-toggle {
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid var(--blue-primary);
+      color: var(--blue-primary);
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .mode-toggle:hover {
+      background: var(--blue-primary);
+      color: #030714;
+      box-shadow: 0 0 20px var(--blue-glow);
+    }
+
+    /* Main Content Wrapper */
+    main.stage {
+      position: relative;
+      z-index: 10;
+      max-width: 1080px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .page-section {
+      display: none;
+      animation: warpEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes warpEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+        filter: blur(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    /* High-Contrast Glassmorphism Cards for Readability */
+    .galaxy-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      padding: 2rem;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .galaxy-card:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .galaxy-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--blue-primary), transparent);
+      animation: scanLine 5s infinite linear;
+    }
+
+    @keyframes scanLine {
+      0% { left: -60%; }
+      100% { left: 140%; }
+    }
+
+    .section-kicker {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--blue-primary);
+      margin-bottom: 0.45rem;
+      display: inline-block;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3.2vw, 2.4rem);
+      line-height: 1.25;
+      margin-bottom: 0.65rem;
+      background: linear-gradient(90deg, #ffffff, #7dd3fc, #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* Page 1 Hero Layout */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .avatar-orbit-box {
+      position: relative;
+      width: 230px;
+      height: 230px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px dashed rgba(56, 189, 248, 0.55);
+      animation: spinSlow 16s linear infinite;
+    }
+
+    .orbit-ring-2 {
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      border-top-color: #38bdf8;
+      animation: spinReverse 10s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      to { transform: rotate(-360deg); }
+    }
+
+    .avatar-frame {
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--blue-primary);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.45);
+      background: radial-gradient(circle at 30% 30%, #1e3a8a, #040b1e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-placeholder {
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .avatar-initials {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      display: block;
+    }
+
+    .upload-photo-wrap {
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    .upload-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(14, 165, 233, 0.18);
+      border: 1px solid var(--blue-primary);
+      color: #e0f2fe;
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .upload-btn:hover {
+      background: var(--blue-primary);
+      color: #030714;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin: 1rem 0 0.5rem;
+    }
+
+    @media (max-width: 820px) {
+      .meta-pills { justify-content: center; }
+    }
+
+    .meta-pill {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.45rem 0.9rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      color: #e0f2fe;
+    }
+
+    .about-text p {
+      font-size: 1.02rem;
+      color: var(--text-body);
+      margin-bottom: 1.15rem;
+      text-align: justify;
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Page 2 Grids & Timeline */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 820px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 1.5rem;
+      border-left: 2px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.25rem;
+      background: rgba(10, 21, 48, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .timeline-item:hover {
+      transform: translateX(4px);
+      border-color: var(--blue-primary);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.92rem;
+      top: 1.2rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--blue-primary);
+      box-shadow: 0 0 12px var(--blue-primary);
+    }
+
+    .timeline-badge {
+      display: inline-block;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem;
+      color: #7dd3fc;
+      background: rgba(14, 165, 233, 0.16);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #ffffff;
+    }
+
+    .timeline-sub {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-top: 0.2rem;
+    }
+
+    .award-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 720px) {
+      .award-grid { grid-template-columns: 1fr; }
+    }
+
+    .award-card {
+      background: linear-gradient(145deg, rgba(14, 30, 68, 0.88), rgba(7, 15, 36, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 16px;
+      padding: 1.35rem;
+      position: relative;
+    }
+
+    .award-rank {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 0.4rem;
+    }
+
+    /* Page 3 Tags, Scripture & Contacts */
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .skill-chip {
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #f0f9ff;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .skill-chip:hover {
+      background: rgba(56, 189, 248, 0.32);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.28);
+    }
+
+    .verse-box {
+      background: rgba(8, 18, 44, 0.88);
+      border-left: 4px solid var(--blue-primary);
+      border-radius: 14px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .verse-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .verse-ref {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      margin-bottom: 0.45rem;
+    }
+
+    .verse-text {
+      font-style: italic;
+      color: #f1f5f9;
+      font-size: 0.98rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 680px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(12, 26, 60, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 16px;
+      padding: 1.15rem 1.35rem;
+      color: #ffffff;
+      text-decoration: none;
+      transition: all 0.28s ease;
+    }
+
+    .contact-link:hover {
+      border-color: var(--blue-primary);
+      background: rgba(14, 165, 233, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .page-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      gap: 1rem;
+    }
+
+    .nav-arrow-btn {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #ffffff;
+      border: none;
+      padding: 0.72rem 1.4rem;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .nav-arrow-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(56, 189, 248, 0.5);
+    }
+
+    .nav-arrow-btn.secondary {
+      background: rgba(15, 29, 64, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="galaxy-canvas"></canvas>
+  <div class="nebula-overlay"></div>
+
+  <header class="ai-nav">
+    <div class="nav-container">
+      <div class="brand">
+        <span class="ai-pulse-dot"></span>
+        <span>RJT // AI GALAXY</span>
+      </div>
+
+      <nav class="page-tabs" aria-label="Navigasi Halaman Profil">
+        <button class="tab-btn active" data-target="page-1" onclick="switchPage('page-1')">
+          <span class="num">01</span> All About Me
+        </button>
+        <button class="tab-btn" data-target="page-2" onclick="switchPage('page-2')">
+          <span class="num">02</span> Pendidikan &amp; Organisasi
+        </button>
+        <button class="tab-btn" data-target="page-3" onclick="switchPage('page-3')">
+          <span class="num">03</span> Bakat, Ayat &amp; Kontak
+        </button>
+      </nav>
+
+      <button class="mode-toggle" id="ai-mode-btn" onclick="toggleGalaxyMode()">
+        AI MODE: NEURAL ORBIT
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- PAGE 1: PROFILE & ALL ABOUT ME -->
+    <section id="page-1" class="page-section active">
+      <div class="galaxy-card">
+        <div class="hero-grid">
+          <div>
+            <div class="avatar-orbit-box">
+              <div class="orbit-ring"></div>
+              <div class="orbit-ring-2"></div>
+              <div class="avatar-frame" id="avatar-frame">
+                <img id="profile-img" src="foto-rifky.jpg" alt="Rifky Jonathan Tambuwun"
+                     onerror="this.style.display='none'; document.getElementById('avatar-fallback').style.display='block';" />
+                <div class="avatar-placeholder" id="avatar-fallback" style="display:none;">
+                  <span class="avatar-initials">RJT</span>
+                  <small style="color:#94a3b8; font-size:0.75rem;">Foto Profil (.JPG)</small>
+                </div>
+              </div>
+            </div>
+            <div class="upload-photo-wrap">
+              <label for="photo-upload" class="upload-btn">
+                Pilih Foto Profil (.JPG)
+              </label>
+              <input type="file" id="photo-upload" accept=".jpg,.jpeg,image/jpeg" style="display:none;" onchange="loadProfilePhoto(event)" />
+            </div>
+          </div>
+
+          <div>
+            <span class="section-kicker">Cosmic Identity // Page 01</span>
+            <h1>Rifky Jonathan Tambuwun</h1>
+            <p style="color:#7dd3fc; font-weight:600; font-size:1.02rem;">
+              Mahasiswa S1 Manajemen &bull; Wakil Ketua Pelayanan Siswa Kristen Kota Tomohon
+            </p>
+            <div class="meta-pills">
+              <div class="meta-pill"><strong>TTL:</strong> Tomohon, 04 September 2007</div>
+              <div class="meta-pill"><strong>Domisili:</strong> Sonder, Kab. Minahasa, Sulawesi Utara</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="galaxy-card">
+        <span class="section-kicker">Personal Narrative</span>
+        <h2>All about me</h2>
+        <div class="about-text">
+          <p>
+            Halo! Perkenalkan, saya Rifky Jonathan Tambuwun, lahir di Tomohon pada 04 September 2007. Sebagai anak muda yang tumbuh di Tanah Minahasa, saya selalu percaya bahwa masa muda adalah waktu terbaik untuk terus belajar, aktif bertumbuh, dan memberikan kontribusi positif bagi lingkungan sekitar. Perjalanan saya dalam dunia organisasi mulai terasah secara nyata saat dipercaya mengemban tugas sebagai Koordinator Bidang Pelayanan SMA Negeri 1 Tomohon masa bakti 2024–2025. Dari pengalaman di lingkungan sekolah tersebut, saya belajar banyak tentang kerja sama tim, kedisiplinan, serta bagaimana merancang kegiatan yang bermanfaat bagi sesama pelajar.
+          </p>
+          <p>
+            Langkah tersebut kemudian membawa saya bertumbuh ke ruang lingkup yang lebih luas di tingkat kota. Pada masa bakti 2025–2026, saya dipercaya menjabat sebagai Koordinator Bidang Pelayanan Umum dan Media Center Pelayanan Siswa Kristen Kota Tomohon, di mana saya banyak terlibat dalam koordinasi program pelayanan sekaligus pengelolaan informasi dan media komunikasi. Kepercayaan serta proses belajar yang terus berjalan akhirnya mengantarkan saya pada tanggung jawab yang lebih besar, yaitu mengemban amanah sebagai Wakil Ketua Pelayanan Siswa Kristen Kota Tomohon dari tahun 2026 hingga saat ini. Peran ini melatih saya untuk semakin sigap dalam memimpin, membangun komunikasi yang baik dengan banyak orang, dan memastikan setiap rencana berjalan dengan tertata.
+          </p>
+          <p>
+            Di samping kesibukan berorganisasi dan melayani, saya juga memiliki ketertarikan yang besar di bidang ilmu pengetahuan dan eksplorasi akademik. Rasa ingin tahu serta ketekunan dalam belajar membawa saya meraih Honorable Mention 1 Olimpiade Sains Nasional Tingkat Kabupaten/Kota Bidang Biologi pada tahun 2023, dan kembali berprestasi dengan meraih Honorable Mention 2 Olimpiade Sains Nasional Tingkat Kabupaten/Kota Bidang Astronomi pada tahun 2024. Bagi saya, perpaduan antara pengalaman organisasi, pengelolaan media center, dan ketertarikan pada dunia sains membentuk cara berpikir yang seimbang—menjadikan saya pribadi yang teliti terhadap detail, komunikatif, terbuka pada hal-hal baru, dan selalu antusias menghadapi setiap tantangan ke depan.
+          </p>
+        </div>
+      </div>
+
+      <div class="page-footer-nav">
+        <span style="color:var(--text-muted); font-size:0.88rem;">Halaman 1 dari 3</span>
+        <button class="nav-arrow-btn" onclick="switchPage('page-2')">Lanjut ke Pendidikan &amp; Organisasi &rarr;</button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: EDUCATION, ORGANIZATION & ACHIEVEMENTS -->
+    <section id="page-2" class="page-section">
+      <div class="two-col">
+        <div class="galaxy-card">
+          <span class="section-kicker">Academic Trajectory</span>
+          <h2>Riwayat Pendidikan</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-badge">Sekarang &bull; Perguruan Tinggi</span>
+              <div class="timeline-title">Universitas Sam Ratulangi Manado</div>
+              <div class="timeline-sub">Fakultas Ekonomi dan Bisnis &mdash; Program Studi S1 Manajemen (Mahasiswa Manajemen)</div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-badge">SMA</span>
+              <div class="timeline-title">SMA Negeri 1 Tomohon</div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-badge">SMP</span>
+              <div class="timeline-title">SMP Negeri 1 Sonder</div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-badge">SD</span>
+              <div class="timeline-title">SD GMIM Sendangan Sonder</div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-badge">TK / PAUD</span>
+              <div class="timeline-title">TK/PAUD GMIM Imanuel Sendangan Sonder</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="galaxy-card">
+          <span class="section-kicker">Leadership &amp; Service</span>
+          <h2>Pengalaman Organisasi</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-badge">2026 &ndash; Sekarang</span>
+              <div class="timeline-title">Wakil Ketua Pelayanan Siswa Kristen Kota Tomohon</div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-badge">2025 &ndash; 2026</span>
+              <div class="timeline-title">Koordinator Bidang Pelayanan Umum dan Media Center</div>
+              <div class="timeline-sub">Pelayanan Siswa Kristen Kota Tomohon</div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-badge">2024 &ndash; 2025</span>
+              <div class="timeline-title">Koordinator Bidang Pelayanan</div>
+              <div class="timeline-sub">SMA Negeri 1 Tomohon</div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-badge">2023 &ndash; 2024</span>
+              <div class="timeline-title">Anggota OSIS SMA Negeri 1 Tomohon</div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-badge">2019 &ndash; 2020</span>
+              <div class="timeline-title">Anggota OSIS SMP Negeri 1 Sonder</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="galaxy-card">
+        <span class="section-kicker">Science Olympiad</span>
+        <h2>Prestasi Akademik</h2>
+        <div class="award-grid">
+          <div class="award-card">
+            <div class="award-rank">HONORABLE MENTION 1 &bull; 2023</div>
+            <div class="timeline-title">Olimpiade Sains Nasional Tingkat Kabupaten/Kota (OSN-K)</div>
+            <div class="timeline-sub">Bidang Biologi</div>
+          </div>
+          <div class="award-card">
+            <div class="award-rank">HONORABLE MENTION 2 &bull; 2024</div>
+            <div class="timeline-title">Olimpiade Sains Nasional Tingkat Kabupaten/Kota (OSN-K)</div>
+            <div class="timeline-sub">Bidang Astronomi</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-footer-nav">
+        <button class="nav-arrow-btn secondary" onclick="switchPage('page-1')">&larr; Kembali ke All About Me</button>
+        <button class="nav-arrow-btn" onclick="switchPage('page-3')">Lanjut ke Bakat, Ayat &amp; Kontak &rarr;</button>
+      </div>
+    </section>
+
+    <!-- PAGE 3: SKILLS, TALENTS, BIBLE VERSES & CONTACT -->
+    <section id="page-3" class="page-section">
+      <div class="two-col">
+        <div class="galaxy-card">
+          <span class="section-kicker">Core Competencies</span>
+          <h2>Minat &amp; Keahlian</h2>
+          <div class="chip-wrap">
+            <span class="skill-chip">Pengembangan Diri</span>
+            <span class="skill-chip">Kreativitas</span>
+            <span class="skill-chip">Teknologi Digital</span>
+            <span class="skill-chip">Komunikasi &amp; Kolaborasi</span>
+            <span class="skill-chip">Public Speaking</span>
+          </div>
+        </div>
+
+        <div class="galaxy-card">
+          <span class="section-kicker">Creative &amp; Tech Passions</span>
+          <h2>Minat &amp; Bakat</h2>
+          <div class="chip-wrap">
+            <span class="skill-chip">Rebana</span>
+            <span class="skill-chip">Banners</span>
+            <span class="skill-chip">Menyanyi</span>
+            <span class="skill-chip">Bidang Teknologi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="galaxy-card">
+        <span class="section-kicker">Guiding Scriptures</span>
+        <h2>Ayat Pegangan Hidup</h2>
+        <div class="verse-box">
+          <div class="verse-ref">Kolose 3:23</div>
+          <div class="verse-text">
+            &ldquo;Apapun juga yang kamu perbuat, perbuatlah dengan segenap hatimu seperti untuk Tuhan dan bukan untuk manusia.&rdquo;
+          </div>
+        </div>
+        <div class="verse-box">
+          <div class="verse-ref">Amsal 3:5&ndash;6</div>
+          <div class="verse-text">
+            &ldquo;Percayalah kepada TUHAN dengan segenap hatimu, dan janganlah bersandar kepada pengertianmu sendiri. Akuilah Dia dalam segala lakumu, maka Ia akan meluruskan jalanmu.&rdquo;
+          </div>
+        </div>
+      </div>
+
+      <div class="galaxy-card">
+        <span class="section-kicker">Connect Across the Cosmos</span>
+        <h2>Hubungi Saya</h2>
+        <div class="contact-grid">
+          <a class="contact-link" href="https://instagram.com/joonazxt." target="_blank" rel="noopener noreferrer">
+            <div>
+              <div style="font-size:0.8rem; color:#7dd3fc; font-weight:600;">Instagram</div>
+              <div style="font-size:1.05rem; font-weight:700;">@joonazxt.</div>
+            </div>
+            <span style="font-family:'Orbitron',sans-serif; color:#38bdf8;">&nearr;</span>
+          </a>
+
+          <a class="contact-link" href="mailto:rifkytambuwun@gmail.com">
+            <div>
+              <div style="font-size:0.8rem; color:#7dd3fc; font-weight:600;">Email</div>
+              <div style="font-size:1.05rem; font-weight:700;">rifkytambuwun@gmail.com</div>
+            </div>
+            <span style="font-family:'Orbitron',sans-serif; color:#38bdf8;">&nearr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="page-footer-nav">
+        <button class="nav-arrow-btn secondary" onclick="switchPage('page-2')">&larr; Kembali ke Pendidikan &amp; Organisasi</button>
+        <button class="nav-arrow-btn" onclick="switchPage('page-1')">Kembali ke Halaman Awal &#8634;</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Page Switching with Warp Speed Boost
+    let warpBoost = 0;
+
+    function switchPage(pageId) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === pageId);
+      });
+      const target = document.getElementById(pageId);
+      if (target) {
+        target.classList.remove('active');
+        void target.offsetWidth;
+        target.classList.add('active');
+      }
+      warpBoost = 18;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Load JPG Profile Photo
+    function loadProfilePhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById('profile-img');
+        const fallback = document.getElementById('avatar-fallback');
+        img.src = e.target.result;
+        img.style.display = 'block';
+        fallback.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // AI Galaxy Interactive Canvas Engine
+    const canvas = document.getElementById('galaxy-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, centerX, centerY;
+    let aiMode = 'neural'; // 'neural' or 'hyper'
+    const mouse = { x: -9999, y: -9999 };
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      centerX = width / 2;
+      centerY = height / 2;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    function toggleGalaxyMode() {
+      const btn = document.getElementById('ai-mode-btn');
+      if (aiMode === 'neural') {
+        aiMode = 'hyper';
+        btn.textContent = 'AI MODE: HYPER WARP';
+        warpBoost = 22;
+      } else {
+        aiMode = 'neural';
+        btn.textContent = 'AI MODE: NEURAL ORBIT';
+        warpBoost = 12;
+      }
+    }
+
+    // Spiral Galaxy Stars
+    const starCount = 240;
+    const stars = [];
+    const blueShades = ['#38bdf8', '#0ea5e9', '#60a5fa', '#818cf8', '#bae6fd', '#e0f2fe'];
+
+    for (let i = 0; i < starCount; i++) {
+      const arm = i % 3;
+      const dist = Math.random() * Math.max(width, height) * 0.65;
+      const angle = (arm * ((Math.PI * 2) / 3)) + (dist * 0.0045) + (Math.random() - 0.5) * 0.6;
+      stars.push({
+        dist,
+        angle,
+        speed: 0.0008 + Math.random() * 0.0016,
+        size: 1 + Math.random() * 2.3,
+        color: blueShades[Math.floor(Math.random() * blueShades.length)],
+        x: 0,
+        y: 0
+      });
+    }
+
+    // Shooting Stars
+    const meteors = [];
+    function spawnMeteor() {
+      if (meteors.length < 4 && Math.random() < 0.03) {
+        meteors.push({
+          x: Math.random() * width,
+          y: Math.random() * height * 0.4,
+          vx: 7 + Math.random() * 6,
+          vy: 3 + Math.random() * 4,
+          life: 1
+        });
+      }
+    }
+
+    function animateGalaxy() {
+      ctx.fillStyle = 'rgba(3, 7, 20, 0.28)';
+      ctx.fillRect(0, 0, width, height);
+
+      if (warpBoost > 0) warpBoost *= 0.93;
+      const speedMult = (aiMode === 'hyper' ? 2.6 : 1) + warpBoost * 0.25;
+
+      // Update & Draw Spiral Galaxy Stars
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        s.angle += s.speed * speedMult;
+        const x = centerX + Math.cos(s.angle) * s.dist;
+        const y = centerY + Math.sin(s.angle) * (s.dist * 0.68);
+        s.x = x;
+        s.y = y;
+
+        ctx.beginPath();
+        ctx.arc(x, y, s.size, 0, Math.PI * 2);
+        ctx.fillStyle = s.color;
+        ctx.fill();
+      }
+
+      // AI Neural Constellation Connections
+      const maxLinkDist = aiMode === 'hyper' ? 125 : 95;
+      for (let i = 0; i < stars.length; i += 2) {
+        for (let j = i + 1; j < stars.length; j += 3) {
+          const dx = stars[i].x - stars[j].x;
+          const dy = stars[i].y - stars[j].y;
+          const d = Math.hypot(dx, dy);
+          if (d < maxLinkDist) {
+            ctx.beginPath();
+            ctx.moveTo(stars[i].x, stars[i].y);
+            ctx.lineTo(stars[j].x, stars[j].y);
+            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - d / maxLinkDist) * 0.26})`;
+            ctx.lineWidth = 0.75;
+            ctx.stroke();
+          }
+        }
+
+        // Interactive Mouse AI Node Link
+        const mdx = stars[i].x - mouse.x;
+        const mdy = stars[i].y - mouse.y;
+        const md = Math.hypot(mdx, mdy);
+        if (md < 160) {
+          ctx.beginPath();
+          ctx.moveTo(stars[i].x, stars[i].y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(125, 211, 252, ${(1 - md / 160) * 0.65})`;
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        }
+      }
+
+      // Shooting Meteors
+      spawnMeteor();
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        const m = meteors[i];
+        ctx.beginPath();
+        ctx.moveTo(m.x, m.y);
+        ctx.lineTo(m.x - m.vx * 5, m.y - m.vy * 5);
+        ctx.strokeStyle = `rgba(186, 230, 253, ${m.life})`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        m.x += m.vx;
+        m.y += m.vy;
+        m.life -= 0.025;
+        if (m.life <= 0 || m.x > width || m.y > height) {
+          meteors.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(animateGalaxy);
+    }
+
+    animateGalaxy();
+  </script>
+</body>
+</html>
